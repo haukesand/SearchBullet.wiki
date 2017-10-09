@@ -51,5 +51,7 @@ The **result-detail** intent reads out a **longer snippet** of the chosen search
 #### Search-website
 The **search-website** was intended to be the default intent and allows to specify a search query and search on a **specific website**. The search website accepts similar to the just-search intent @sys.any. Furthermore it has two entities 
 
+![searchWebsiteIntent](assets/searchWebsite.JPG)
+
 #### Url-domain
 The **url-domain** intent is a follow up intent which asks the user to specify the website to search on if it is either **not said** or could not be understood. 
