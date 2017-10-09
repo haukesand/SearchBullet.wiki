@@ -49,9 +49,9 @@ Just search uses user input "search for _____", "google _____" etc. and the enti
 The **result-detail** intent reads out a **longer snippet** of the chosen search result and pushes the search result to the smartphone. It accepts the entity @sys.ordinal as input with user input such as: 'the second result'. It uses a webhook for fulfillment. 
 
 #### Search-website
-The **search-website** was intended to be the default intent and allows to specify a search query and search on a **specific website**. The search website accepts similar to the just-search intent @sys.any. Furthermore it has two entities 
+The **search-website** was intended to be the default intent and allows to specify a search query and search on a **specific website**. The search website accepts similar to the just-search intent @sys.any. Furthermore it has two entities: @sys.url which is a default entity that expects urls with a domain ending (.com, .de, .co.uk). The other entity @domain is a custom entity with popular websites. It consists of the url together with domain ending but has a syonoym for this domain entity added. Thus users can say 'search for iPhone repair on apple' or 'search for edward snowden files on new york times'. This solution proved to give the best intent and entity recognition over other solutions such as adding the domain ending within the fulfillment. 
 
-![searchWebsiteIntent](assets/searchWebsite.JPG)
+![searchWebsiteIntent](https://github.com/haukesand/SearchBullet/blob/master/assets/searchWebsite.JPG?raw=true)
 
 #### Url-domain
-The **url-domain** intent is a follow up intent which asks the user to specify the website to search on if it is either **not said** or could not be understood. 
+The **url-domain** intent is a follow up intent which asks the user to specify the website to search on if it is either **not said** or could not be understood. If the url or domain are not specified by the user after the search-website intent the user is asked again for the @sys.url or @domain. A fulfillment is used to complete the intent. 
