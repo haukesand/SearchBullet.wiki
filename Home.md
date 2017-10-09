@@ -10,4 +10,46 @@ This is why I decided to explore the possibilities of the Google Home instead. M
 
 # Implementation
 ## Choice of Tools
-Google calls their skills actions. And opposed to Alexa these actions are more of a separate assistant that the Google Home talks to and less of a skill that the Alexa acquires. Google Actions reply with a different voice than the default Google Home voice; they start and end with a beep and say 'Hi' and 'bye'. It is possible to build actions with the [Actions Sdk App](https://developers.google.com/actions/reference/nodejs/ActionsSdkApp) and with [Api.Ai](https://developers.google.com/actions/reference/nodejs/ApiAiApp) a toolkit which supports multiple Assistant toolkits and was acquired by Google. 
+Google calls their skills actions. And opposed to Alexa these actions are more of a separate assistant that the Google Home talks to and less of a skill that the Alexa acquires. Google Actions reply with a different voice than the default Google Home voice; they start and end with a beep and say 'Hi' and 'bye'. It is possible to build actions with the [Actions Sdk App](https://developers.google.com/actions/reference/nodejs/ActionsSdkApp) and with [Api.Ai](https://developers.google.com/actions/reference/nodejs/ApiAiApp) a toolkit which supports multiple Assistant toolkits and was acquired by Google. Whereas Actions Sdk requires coding Api.Ai allows to develop whole actions without a single line of code. Moreover Actions Sdk does not provide tools for intent mapping thus it should only be the choice for very simple actions and actions where the developer wants to do the whole [natural language processing](https://chatbotnewsdaily.com/natural-language-processing-328aa760f8ce) on his own.
+
+For the action part that requires access to database, a server logic etc. fulfillments are used which use webhooks to communicate with your server. To programme the fulfillment part of this app the relatively new [Jovo framework](https://www.jovo.tech/) was used. Jovo supports already lot of functionality that we had to add manually to our Alexa app: [Speech builder](https://www.jovo.tech/framework/docs/output#speechbuilder), [Session Data](https://www.jovo.tech/framework/docs/intents-states#introduction-to-user-sessions), follow up states but more important it aims to become a platform independent assistant frameworks and allows to develop both for Alexa and Google Home. 
+
+## Api.Ai
+### Intents
+On Api.Ai the intents were created:
+- Default Fallback Intent
+- Default Welcome Intent
+- finished
+- go-on 
+- just-search
+- result-detail
+- search-website
+- url-domain
+#### Default Fallback Intent
+The **Default Fallback Intent** replies if something **went wrong**.
+It is fully configured in Api.Ai and is basically just a list of error messages
+
+#### Default welcome intent
+The **default welcome intent** provides the general **greeting **and signals that the following actions will happen outside of the normal Google Home interaction ([Google wants this](https://developers.google.com/actions/design/walkthrough)).
+Is triggered by the Api.Ai welcome [event](https://api.ai/docs/events).
+
+#### Finished
+The **finished **intent gets triggered when the interaction with the action is **finished**.
+Is trained by user input such as "I am done", "Quit" etc.
+
+#### Go-on
+The **go-on** intent allows the user to **get further** than the first three search results. 
+Go-on uses the Api.Ai [context](https://api.ai/docs/contexts) 'goOn' so that it gets only triggered after a search was already performed by user input such as "go on", "yes". 
+
+#### Just-search
+The **just-search** intent was added so that users can **search** the whole web with google.com without specifying that they want to google.
+Just search uses user input "search for _____", "google _____" etc. and the entity @sys.any to catch search queries. This is the major advantage of Google Home over Alexa, which [does not allow free form text input](https://developer.amazon.com/de/blogs/post/tx3ihsfqsuf3rqp/why-a-custom-slot-is-the-literal-solution). It sets the context 'goOn' with a lifetime of 1. It uses a [webhook for fulfillment](https://api.ai/docs/fulfillment). 
+
+#### Result- detail
+The **result-detail** intent reads out a **longer snippet** of the chosen search result and pushes the search result to the smartphone. It accepts the entity @sys.ordinal as input with user input such as: 'the second result'. It uses a webhook for fulfillment. 
+
+#### Search-website
+The **search-website** was intended to be the default intent and allows to specify a search query and search on a **specific website**. The search website accepts similar to the just-search intent @sys.any. Furthermore it has two entities 
+
+#### Url-domain
+The **url-domain** intent is a follow up intent which asks the user to specify the website to search on if it is either **not said** or could not be understood. 
