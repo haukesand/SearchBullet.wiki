@@ -55,3 +55,20 @@ The **search-website** was intended to be the default intent and allows to speci
 
 #### Url-domain
 The **url-domain** intent is a follow up intent which asks the user to specify the website to search on if it is either **not said** or could not be understood. If the url or domain are not specified by the user after the search-website intent the user is asked again for the @sys.url or @domain. A fulfillment is used to complete the intent. 
+
+## Webhook
+During development [ngrok](https://ngrok.com/) was used to [tunnel the webhook request to the localhost](https://www.jovo.tech/get-started/run-local-server). 
+
+## Fulfillment
+### Jovo 
+The jovo-framework was used with node.js to set sessions attributes, map to intents and build the output speech. It simplifies [the code](https://github.com/haukesand/SearchBullet/blob/master/index.js) enormously.  
+
+### Google Custom Search
+A few trials to scrape the web manually were soon canceled as the manual work required to support multiple web sites would break the scope of this individual assignment. Unfortunately a lot of Apis have different issues: [duckduckgo api](https://duckduckgo.com/api) does not allow full web searches, [yahoo](https://developer.yahoo.com/boss/search/) will be cancelled soon, [bing](https://blogs.bing.com/2017-05/build-your-own-web-search-service-with-bing-custom-search) does not allow to search over all websites or simply cost (too much) money. Google Custom search can be configured to search [across the whole web](https://support.google.com/customsearch/answer/2631040?hl=en). The node package [google-search](https://www.npmjs.com/package/google-search) was used to perform the search queries in clean simplified form. 
+Currently for each search, go-on search and result-detail individual search queries are performed. If too many request to google search become an issue the search results could be stored in a short term database on the node server. However this will also increase the complexity of the fulfillment code and demand on this server. The google search queries are retrieved as JSON objects which are internally transferred into javascript objects. As the JSON support of javascript and node are very good the data can be filtered without a lot of extra work. 
+
+### Pushbullet
+Pushbullet is the most used service to receive smartphone notifications on desktop machines. It supports iOs, Android, Windows and multiple browsers, OAuth authentification and has a well [documented api](https://docs.pushbullet.com/) with multiple [nodejs modules](https://www.npmjs.com/package/pushbullet).
+
+## Integration
+The Google Assistant integration is [straightforward](https://api.ai/docs/integrations/google-assistant) with Api.Ai. It has to be decided between a few voices and the Google Assistant integration is needed to test the speech output as the api.ai test console does not interpret the [SSML syntax](https://developers.google.com/actions/reference/ssml) correctly. 
