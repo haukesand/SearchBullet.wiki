@@ -9,14 +9,16 @@ In advance the five students of the project developed two Amazon Alexa skills; i
 This is why I decided to explore the possibilities of the Google Home instead. My experience with Voice Assitants so far is that they are able to answer a [surprising amount of questions](https://searchengineland.com/google-home-amazon-echo-262438). However if the assistants do not know the answer to your question it is not possible to perform a normal web search instead and 'search by voice'. Searchbullet tries to bridge this gap until assistants can reliably answer everything. It allows to search on google.com or websites of the users choice and pushes the link of the search results with a push notification to the users smartphone. 
 
 # Implementation
+![searchWebsiteIntent](https://github.com/haukesand/SearchBullet/blob/master/assets/searchByVoice.jpg?raw=true)
+
 ## Choice of Tools
-Google calls their skills actions. And opposed to Alexa these actions are more of a separate assistant that the Google Home talks to and less of a skill that the Alexa acquires. Google Actions reply with a different voice than the default Google Home voice; they start and end with a beep and say 'Hi' and 'bye'. It is possible to build actions with the [Actions Sdk App](https://developers.google.com/actions/reference/nodejs/ActionsSdkApp) and with [Api.Ai](https://developers.google.com/actions/reference/nodejs/ApiAiApp) a toolkit which supports multiple Assistant toolkits and was acquired by Google. Whereas Actions Sdk requires coding Api.Ai allows to develop whole actions without a single line of code. Moreover Actions Sdk does not provide tools for intent mapping thus it should only be the choice for very simple actions and actions where the developer wants to do the whole [natural language processing](https://chatbotnewsdaily.com/natural-language-processing-328aa760f8ce) on his own.
+Google calls their skills actions. And opposed to Alexa these actions are more of a separate assistant that the Google Home talks to and less of a skill that the Alexa acquires. Google Actions reply with a different voice than the default Google Home voice; they start and end with a beep and say 'Hi' and 'bye'. It is possible to build actions with the [Actions Sdk App](https://developers.google.com/actions/reference/nodejs/ActionsSdkApp) and with [Dialogflow](https://developers.google.com/actions/reference/nodejs/ApiAiApp) a toolkit which supports multiple Assistant toolkits and was acquired by Google. Whereas Actions Sdk requires coding Dialogflow allows to develop whole actions without a single line of code. Moreover Actions Sdk does not provide tools for intent mapping thus it should only be the choice for very simple actions and actions where the developer wants to do the whole [natural language processing](https://chatbotnewsdaily.com/natural-language-processing-328aa760f8ce) on his own.
 
 For the action part that requires access to database, a server logic etc. fulfillments are used which use webhooks to communicate with your server. To programme the fulfillment part of this app the relatively new [Jovo framework](https://www.jovo.tech/) was used. Jovo supports already lot of functionality that we had to add manually to our Alexa app: [Speech builder](https://www.jovo.tech/framework/docs/output#speechbuilder), [Session Data](https://www.jovo.tech/framework/docs/intents-states#introduction-to-user-sessions), follow up states but more important it aims to become a platform independent assistant frameworks and allows to develop both for Alexa and Google Home. 
 
-## Api.Ai
+## Dialogflow
 ### Intents
-On Api.Ai the intents were created:
+On Dialogflow the intents were created:
 - Default Fallback Intent
 - Default Welcome Intent
 - finished
@@ -27,19 +29,19 @@ On Api.Ai the intents were created:
 - url-domain
 #### Default Fallback Intent
 The **Default Fallback Intent** replies if something **went wrong**.
-It is fully configured in Api.Ai and is basically just a list of error messages
+It is fully configured in Dialogflow and is basically just a list of error messages
 
 #### Default welcome intent
 The **default welcome intent** provides the general **greeting **and signals that the following actions will happen outside of the normal Google Home interaction ([Google wants this](https://developers.google.com/actions/design/walkthrough)).
-Is triggered by the Api.Ai welcome [event](https://api.ai/docs/events).
+Is triggered by the Dialogflow welcome [event](https://api.ai/docs/events).
 
 #### Finished
-The **finished **intent gets triggered when the interaction with the action is **finished**.
+The **finished** intent gets triggered when the interaction with the action is **finished**.
 Is trained by user input such as "I am done", "Quit" etc.
 
 #### Go-on
 The **go-on** intent allows the user to **get further** than the first three search results. 
-Go-on uses the Api.Ai [context](https://api.ai/docs/contexts) 'goOn' so that it gets only triggered after a search was already performed by user input such as "go on", "yes". 
+Go-on uses the Dialogflow [context](https://api.ai/docs/contexts) 'goOn' so that it gets only triggered after a search was already performed by user input such as "go on", "yes". 
 
 #### Just-search
 The **just-search** intent was added so that users can **search** the whole web with google.com without specifying that they want to google.
@@ -71,4 +73,4 @@ Currently for each search, go-on search and result-detail individual search quer
 Pushbullet is the most used service to receive smartphone notifications on desktop machines. It supports iOs, Android, Windows and multiple browsers, OAuth authentification and has a well [documented api](https://docs.pushbullet.com/) with multiple [nodejs modules](https://www.npmjs.com/package/pushbullet).
 
 ## Integration
-The Google Assistant integration is [straightforward](https://api.ai/docs/integrations/google-assistant) with Api.Ai. It has to be decided between a few voices and the Google Assistant integration is needed to test the speech output as the api.ai test console does not interpret the [SSML syntax](https://developers.google.com/actions/reference/ssml) correctly. 
+The Google Assistant integration is [straightforward](https://api.ai/docs/integrations/google-assistant) with Dialogflow. It has to be decided between a few voices and the Google Assistant integration is needed to test the speech output as the Dialogflow test console does not interpret the [SSML syntax](https://developers.google.com/actions/reference/ssml) correctly. 
